@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Hari</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    #name {
+      font-size: 60px;
+    }
+
+    .letter {
+      display: inline-block;
+      margin: 0 5px;
+      transition: transform 0.4s, color 0.4s, text-shadow 0.4s;
+      cursor: pointer;
+    }
+
+    .animate {
+      transform: translateY(-20px) rotate(10deg);
+      color: #00ffff;
+      text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+    }
+
+    @keyframes colorCycle {
+      0%   { color: red; }
+      25%  { color: yellow; }
+      50%  { color: lime; }
+      75%  { color: cyan; }
+      100% { color: magenta; }
+    }
+
+    .rainbow {
+      animation: colorCycle 2s infinite;
+    }
+
+    .triangle {
+      width: 0;
+      height: 0;
+      border-left: 40px solid transparent;
+      border-right: 40px solid transparent;
+      border-bottom: 70px solid rgb(201, 127, 253);
+      margin: 50px auto;
+      animation: spinGlow 3s linear infinite;
+      cursor: pointer;
+    }
+
+    @keyframes spinGlow {
+      0% {
+        transform: rotate(0deg);
+        filter: drop-shadow(0 0 10px #00ffff);
+      }
+      50% {
+        transform: rotate(180deg);
+        filter: drop-shadow(0 0 20px rgb(126, 141, 254));
+      }
+      100% {
+        transform: rotate(360deg);
+        filter: drop-shadow(0 0 20px rgb(191, 158, 248));
+      }
+    }
+
+    .ALA {
+      font-size: 30px;
+      font-weight: 600;
+      margin-top: 30px;
+      color: greenyellow;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      animation: pulseGlow 2s infinite;
+    }
+
+    .sub {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 30px;
+      color: rgb(255, 170, 170);
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      }
+      50% {
+        text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff;
+      }
+    }
+
+    .toggle-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #000;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ALA">ALA - 3</div>
+  <div class="sub" id="subject"></div>
+  <br><br>
+
+  <div id="name">
+    <span class="letter rainbow">H</span>
+    <span class="letter rainbow">a</span>
+    <span class="letter rainbow">r</span>
+    <span class="letter rainbow">i</span>
+  </div>
+
+  <div class="triangle" id="triangle"></div>
+
+  <button class="toggle-btn" id="toggleTheme">Toggle Theme</button>
+
+  <script>
+    // Animate letters one by one
+    const letters = document.querySelectorAll('.letter');
+    let index = 0;
+    setInterval(() => {
+      letters.forEach(letter => letter.classList.remove('animate'));
+      letters[index].classList.add('animate');
+      index = (index + 1) % letters.length;
+    }, 300);
+
+    // Hover effect
+    letters.forEach(letter => {
+      letter.addEventListener('mouseover', () => {
+        letter.classList.add('animate');
+      });
+      letter.addEventListener('mouseout', () => {
+        letter.classList.remove('animate');
+      });
+    });
+
+    // Triangle color cycle on click
+    const triangle = document.getElementById('triangle');
+    const colors = ['rgb(201, 127, 253)', 'rgb(126, 141, 254)', 'rgb(255, 99, 132)', 'rgb(0, 255, 204)'];
+    let colorIndex = 0;
+    triangle.addEventListener('click', () => {
+      colorIndex = (colorIndex + 1) % colors.length;
+      triangle.style.borderBottomColor = colors[colorIndex];
+    });
+
+    // Typing effect for subject
+    const subjectText = "Subject : Web Development";
+    const subjectEl = document.getElementById('subject');
+    let charIndex = 0;
+    function typeSubject() {
+      if (charIndex < subjectText.length) {
+        subjectEl.textContent += subjectText.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeSubject, 100);
+      }
+    }
+    typeSubject();
+
+    // Theme toggle
+    const toggleBtn = document.getElementById('toggleTheme');
+    let darkMode = true;
+    toggleBtn.addEventListener('click', () => {
+      darkMode = !darkMode;
+      document.body.style.backgroundColor = darkMode ? '#000' : '#fff';
+      document.body.style.color = darkMode ? '#fff' : '#000';
+    });
+  </script>
+
+</body>
+</html>
